@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent stack manifest v2",
+  "type": "object",
+  "required": ["schema_version", "repo", "tooling_version", "dependencies", "profiles", "entries"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "repo": {"type": "object", "required": ["name", "version", "updated", "description"]},
+    "tooling_version": {"type": "string"},
+    "dependencies": {"type": "array"},
+    "profiles": {"type": "object"},
+    "entries": {"type": "array", "items": {"type": "object",
+      "required": ["id","name","category","type","tier","activation","context_burden","profiles","profile_tiers","purpose","upstream_url","install","license","activity","why_chosen","alternatives_rejected","risk","audit_status"],
+      "properties": {
+        "tier": {"enum": ["required","recommended","default","optional","watchlist","rejected"]},
+        "upstream_url": {"type": "string", "pattern": "^https://"}
+      }}}
+  }
+}

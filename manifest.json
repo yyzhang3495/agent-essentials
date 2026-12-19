@@ -1,0 +1,282 @@
+{
+  "schema_version": 2,
+  "repo": {
+    "name": "agent-essentials",
+    "version": "0.2.0",
+    "updated": "2026-12-18",
+    "description": "Lean universal agent setup template: routing, context, safety, permissions, verification. Specialize from agent-specializations."
+  },
+  "tooling_version": "0.2.0",
+  "dependencies": [],
+  "profiles": {
+    "core": {
+      "description": "Universal essentials only. No domain tools."
+    }
+  },
+  "entries": [
+    {
+      "id": "native-progressive-disclosure",
+      "name": "Native progressive disclosure routing",
+      "category": "routing",
+      "type": "harness mechanism",
+      "purpose": "Route by short skill descriptions, load the selected skill body on activation, and load references or scripts only when needed.",
+      "upstream_url": "https://agentskills.io/specification",
+      "install": {
+        "method": "No install. Structure skills and descriptions correctly.",
+        "command": "",
+        "notes": "Keep one owner per task type and disable auto-invocation for rare or dangerous skills where the harness supports it."
+      },
+      "license": "Open specification",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Implemented by OpenCode and Claude Code skill systems.",
+      "why_chosen": "At a lean catalog size, description routing solves overlap without another router MCP or catalog service.",
+      "alternatives_rejected": "Router MCPs and semantic catalog search are deferred until installed skills grow past roughly 50.",
+      "risk": "Vague or overlapping descriptions cause wrong triggers. State use and do-not-use boundaries in each description.",
+      "audit_status": "No code to scan. Review skill descriptions and permissions.",
+      "tier": "required",
+      "activation": "mechanism",
+      "context_burden": "low: descriptions only until a skill triggers",
+      "profiles": [],
+      "profile_tiers": {}
+    },
+    {
+      "id": "skill-router",
+      "name": "Skill Router (original)",
+      "category": "routing",
+      "type": "SKILL.md skill",
+      "purpose": "Choose the smallest useful set of skills and context when many skills overlap.",
+      "upstream_url": "https://github.com/yyzhang3495/agent-essentials/tree/main/skills/skill-router",
+      "install": {
+        "method": "Copy from this repo or selective skill install",
+        "command": "npx skills add yyzhang3495/agent-essentials --skill skill-router",
+        "notes": "Original skill in this repo. Project scope preferred."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Original skill in this repo.",
+      "why_chosen": "Gives agents a repeatable routing note and prevents bulk loading or silent blending of conflicting skills.",
+      "alternatives_rejected": "Native progressive disclosure is the mechanism. This skill is the decision procedure on top of it.",
+      "risk": "Instruction-only skill. It must not expand user scope or approve installs by itself.",
+      "audit_status": "SkillSpector 2.12.0 --no-llm: SAFE, score 0, no issues.",
+      "tier": "required",
+      "activation": "on-demand",
+      "context_burden": "low: ~200-char description; body only on trigger",
+      "profiles": [],
+      "profile_tiers": {}
+    },
+    {
+      "id": "context-budget",
+      "name": "Context Budget (original)",
+      "category": "context",
+      "type": "SKILL.md skill",
+      "purpose": "Reduce token and context waste through targeted tool output, delegation, evidence summaries, and lean stable instructions.",
+      "upstream_url": "https://github.com/yyzhang3495/agent-essentials/tree/main/skills/context-budget",
+      "install": {
+        "method": "Copy from this repo or selective skill install",
+        "command": "npx skills add yyzhang3495/agent-essentials --skill context-budget",
+        "notes": "Original skill in this repo. Project scope preferred."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Original skill in this repo.",
+      "why_chosen": "Works even without a context plugin and forces savings claims to be measured with baseline, method, and scope.",
+      "alternatives_rejected": "RTK and Context Mode automate parts of this. This skill covers agent behavior across tools and phases.",
+      "risk": "Lossy summaries can hide uncertainty. Preserve exact identifiers, failures, and conflicting evidence.",
+      "audit_status": "SkillSpector 2.12.0 --no-llm: SAFE, score 0, no issues after wording was tightened and rescanned.",
+      "tier": "required",
+      "activation": "on-demand",
+      "context_burden": "low: ~220-char description; body only on trigger",
+      "profiles": [],
+      "profile_tiers": {}
+    },
+    {
+      "id": "install-gate",
+      "name": "Install Gate (original)",
+      "category": "safety",
+      "type": "SKILL.md skill",
+      "purpose": "Review a skill, MCP server, plugin, or agent tool before installation and return install, save, or skip.",
+      "upstream_url": "https://github.com/yyzhang3495/agent-essentials/tree/main/skills/install-gate",
+      "install": {
+        "method": "Copy from this repo or selective skill install",
+        "command": "npx skills add yyzhang3495/agent-essentials --skill install-gate",
+        "notes": "Original skill in this repo. Project scope preferred."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Original skill in this repo.",
+      "why_chosen": "Turns Alex's SkillSpector rule, license check, permission review, and overlap check into a repeatable gate.",
+      "alternatives_rejected": "find-skills discovers candidates. This skill decides whether a candidate earns installation.",
+      "risk": "Instruction-only skill. It does not replace reading scripts or running SkillSpector.",
+      "audit_status": "SkillSpector 2.12.0 --no-llm: SAFE, score 0, no issues.",
+      "tier": "required",
+      "activation": "on-demand",
+      "context_burden": "low: ~190-char description; body only on trigger",
+      "profiles": [],
+      "profile_tiers": {}
+    },
+    {
+      "id": "vercel-find-skills",
+      "name": "Vercel find-skills + Skills CLI",
+      "category": "discovery",
+      "type": "skill + CLI + catalog",
+      "purpose": "Discover agent skills through skills.sh and install selected skills with the Vercel Skills CLI.",
+      "upstream_url": "https://github.com/vercel-labs/skills",
+      "install": {
+        "method": "Selective skill install",
+        "command": "npx skills add vercel-labs/skills --skill find-skills",
+        "notes": "Requires Node.js 22.20 or newer. Prefer project installs and pinned commits over global auto-install."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-18: official vercel-labs/skills repo active, MIT, Node >=22.20, supports OpenCode and other harnesses.",
+      "why_chosen": "This is the Vercel product Alex meant. It is the best-supported discovery and selective install path across OpenCode, Claude Code, Codex, Cursor, and other harnesses.",
+      "alternatives_rejected": "yya007/SkillFinder is a separate local semantic-search project, not Vercel, and is kept on watchlist only.",
+      "risk": "Telemetry may be on by default; set DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. Waiver covers find-skills only, never discovered skills.",
+      "audit_status": "Audit waived by Alex for this Vercel item only. Waiver does not extend to discovered third-party skills.",
+      "tier": "recommended",
+      "activation": "on-demand",
+      "context_burden": "low: one skill description; catalog stays external",
+      "profiles": [],
+      "profile_tiers": {}
+    },
+    {
+      "id": "nvidia-skillspector",
+      "name": "NVIDIA SkillSpector",
+      "category": "safety",
+      "type": "CLI scanner",
+      "purpose": "Scan skills before installation for prompt injection, exfiltration, privilege escalation, supply-chain, dangerous-code, and MCP risks.",
+      "upstream_url": "https://github.com/nvidia/skillspector",
+      "install": {
+        "method": "CLI install",
+        "command": "uv tool install git+https://github.com/NVIDIA/skillspector.git",
+        "notes": "Scan command: skillspector scan ./my-skill/ --no-llm"
+      },
+      "license": "Apache-2.0",
+      "activity": "Checked 2026-12-18: official NVIDIA/SkillSpector active, Apache-2.0, --no-llm static mode documented. Local scanner 2.12.0.",
+      "why_chosen": "Matches Alex's standing safety gate and keeps scanning outside agent context.",
+      "alternatives_rejected": "skills.sh audit badges and manual review are complementary, not replacements.",
+      "risk": "Even --no-llm may query OSV.dev with dependency names/versions. Use offline OSV snapshot for sensitive inputs. SAFE means no pattern found, not proof of safety.",
+      "audit_status": "Required before installing third-party skills, except the narrow Vercel find-skills waiver.",
+      "tier": "recommended",
+      "activation": "external-tool",
+      "context_burden": "none in model context; runs outside the agent",
+      "profiles": [],
+      "profile_tiers": {}
+    },
+    {
+      "id": "anthropic-skill-creator",
+      "name": "Anthropic skill-creator",
+      "category": "evals",
+      "type": "SKILL.md skill",
+      "purpose": "Draft skills, run with-skill and without-skill tests, grade assertions, benchmark tokens/time, and tune trigger descriptions.",
+      "upstream_url": "https://github.com/anthropics/skills",
+      "install": {
+        "method": "Selective skill install",
+        "command": "npx skills add anthropics/skills --skill skill-creator",
+        "notes": "Install only skill-creator, not the whole example bundle."
+      },
+      "license": "Apache-2.0 for the skill-creator folder. Verify per-folder license at install time.",
+      "activity": "Checked 2026-12-18: Anthropic official skills repo; skill-creator covers progressive disclosure, evals, token/time benchmarks, trigger tuning. No separate newer anti-bloat skill identified in official list.",
+      "why_chosen": "This is the Anthropic anti-bloat item: it prevents bloated skills at authoring time through progressive disclosure, concise-body guidance, with/without evals, token/time benchmarks, and trigger-description tuning. It is optional/on-demand, not always-on, because most agents rarely author skills and its workflow is heavy when triggered. Also referenced from QA specialization. Separate Claude Code /skill-doctor detects unused installed skills and per-turn listing cost; skill-creator prevents bloat at authoring time. Neither is always-on here.",
+      "alternatives_rejected": "Original skill-router/context-budget govern runtime selection and context spend; they do not replace authoring evals. Superpowers writing-skills overlaps but is part of a software methodology pack.",
+      "risk": "Eval runs cost tokens and time. Audit bundled scripts before first use. Upstream frames examples as demonstration material to test before relying on.",
+      "audit_status": "Scan with SkillSpector --no-llm before installing.",
+      "tier": "optional",
+      "activation": "on-demand",
+      "context_burden": "medium when triggered: large authoring/eval workflow; description only otherwise",
+      "profiles": [],
+      "profile_tiers": {}
+    },
+    {
+      "id": "rtk",
+      "name": "RTK (Rust Token Killer)",
+      "category": "context",
+      "type": "CLI proxy + hook/plugin",
+      "purpose": "Filter, group, truncate, and deduplicate noisy shell-command output before it reaches the model.",
+      "upstream_url": "https://github.com/rtk-ai/rtk",
+      "install": {
+        "method": "CLI install, then harness init",
+        "command": "winget install rtk-ai.rtk",
+        "notes": "After install, use the upstream harness init for OpenCode or Claude Code and measure with rtk gain."
+      },
+      "license": "Apache-2.0 core. Optional proxy daemon is BUSL-1.1 and is not recommended here.",
+      "activity": "Checked 2026-12-18: rtk-ai/rtk active. Savings claims scope to matched shell-command output, not total tokens or bill.",
+      "why_chosen": "Simplest reversible token layer for shell-heavy agent work. Fail-open behavior and recoverable full output reduce the risk of hiding evidence.",
+      "alternatives_rejected": "Context Mode is broader for long sessions. Headroom is rejected for core because it sits in the provider API path.",
+      "risk": "Hook rewrites shell commands; high trust. Exclude RTK proxy/API-routing features, same trust class as rejected Headroom. Trial against Context Mode, keep one, measure.",
+      "audit_status": "Not a skill. Review hook/plugin configuration before enabling.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "negative for shell output when it matches; hook sees command strings",
+      "profiles": [],
+      "profile_tiers": {}
+    },
+    {
+      "id": "context-mode",
+      "name": "Context Mode",
+      "category": "context",
+      "type": "plugin + hooks + MCP + bundled skills",
+      "purpose": "Keep large tool, file, and web output in a local SQLite index and return only searched snippets to the agent.",
+      "upstream_url": "https://github.com/mksglu/context-mode",
+      "install": {
+        "method": "Harness plugin install after audit",
+        "command": "opencode plugin add context-mode",
+        "notes": "Trial instead of RTK on one project and measure before keeping it."
+      },
+      "license": "Elastic License 2.0, source-available, not OSI open source.",
+      "activity": "Checked 2026-12-18: retained as alternative only. Elastic License 2.0, source-available. Trial instead of RTK, not stacked by default.",
+      "why_chosen": "Strong alternative to RTK when long sessions, big files, logs, and web fetches are the main context pain. Instagram saved-post signal also pointed here.",
+      "alternatives_rejected": "RTK is simpler for shell output. Headroom is rejected for core due proxy trust. Do not stack Context Mode with RTK by default.",
+      "risk": "Hooks intercept tool calls and ctx_execute runs as the user. Output isolation is not a security sandbox. Reject the hosted Gateway for this collection. Savings claims are scoped to large tool-output bytes, not total bill.",
+      "audit_status": "Audit hooks, MCP tools, and bundled skills. Scan bundled skills with SkillSpector --no-llm before installing.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "mixed: MCP/tool descriptions cost context; large outputs shrink",
+      "profiles": [],
+      "profile_tiers": {}
+    },
+    {
+      "id": "basic-memory",
+      "name": "Basic Memory local",
+      "category": "memory",
+      "type": "MCP server + CLI",
+      "purpose": "Local-first cross-agent memory stored as human-readable Markdown with SQLite and semantic indexing.",
+      "upstream_url": "https://github.com/basicmachines-co/basic-memory",
+      "install": {
+        "method": "CLI/MCP install, local only",
+        "command": "uv tool install basic-memory",
+        "notes": "Use local mode only. Consider read-only mode for secondary harnesses."
+      },
+      "license": "AGPL-3.0",
+      "activity": "Checked 2026-12-18: retained optional. AGPL-3.0. Plain Markdown task/decision files are the zero-install default.",
+      "why_chosen": "Best memory option when recall must stay inspectable, diffable, editable, and git-versionable.",
+      "alternatives_rejected": "AGENTS.md and project notes are the zero-install starting point. Mem0, Letta, Zep, and Cognee are heavier and less inspectable for one person.",
+      "risk": "MCP tools add context. Disable auto-update and promos/telemetry where possible. Agent-written memory can poison future sessions, so review diffs.",
+      "audit_status": "Not a skill. Review MCP write access and indexing behavior before enabling.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "medium: MCP tool descriptions plus retrieved notes",
+      "profiles": [],
+      "profile_tiers": {}
+    },
+    {
+      "id": "yya007-skillfinder",
+      "name": "yya007 SkillFinder",
+      "category": "discovery",
+      "type": "skill/plugin + Python scripts + FAISS index",
+      "purpose": "Local semantic search over a prebuilt index of tens of thousands of agent skills using Ollama embeddings.",
+      "upstream_url": "https://github.com/yya007/SkillFinder",
+      "install": {
+        "method": "Do not install by default",
+        "command": "npx skills add yya007/SkillFinder",
+        "notes": "Watchlist only."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-18: still watchlist. Not a Vercel product; Vercel find-skills is the default discovery path.",
+      "why_chosen": "Useful idea for offline semantic discovery if Alex later maintains 50 or more skills.",
+      "alternatives_rejected": "Vercel find-skills and npx skills find replace it for normal use. It is not a Vercel product and does not inherit Vercel trust.",
+      "risk": "Adds Python, FAISS, Ollama, and index trust questions. Results still need upstream review and SkillSpector gating.",
+      "audit_status": "Not scanned for this catalog because it is not copied or installed. Scan scripts and skill with SkillSpector --no-llm before any trial.",
+      "tier": "watchlist",
+      "activation": "on-demand",
+      "context_burden": "medium: local index plus Ollama embedding dependency",
+      "profiles": [],
+      "profile_tiers": {}
+    }
+  ]
+}
