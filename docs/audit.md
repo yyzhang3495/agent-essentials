@@ -36,5 +36,16 @@ Context burden: always-on cost is the short AGENTS template plus skill descripti
 - No secrets, private messages, or raw exports are included.
 - Original skills scanned 2026-12-18 with SkillSpector 2.12.0 `--no-llm`: skill-router SAFE score 0, context-budget SAFE score 0, install-gate SAFE score 0, zero issues each. Re-run after edits.
 
+## Recheck 2026-12-23: the missing lifecycle
+A recheck against a live skill-optimization workflow found a real gap: the
+repo gated installs and benchmarked authoring, but had no stage for
+optimizing a skill already in use, no baseline measurement rule, no
+blind-judge promotion gate, no drift re-scan rule, and no prune schedule.
+Cost visibility was claimed as guidance but the AGENTS template never asked
+for time, action, or cost records. Fixed by adding Skill Loop as an
+optional entry, docs/skill-lifecycle.md, and measurement lines in the
+AGENTS template. Essentials stays lean: the loop is on-demand, not
+always-on, and no new MCP surface was added.
+
 ## Verdict
-Essentials is sufficient as a starting template and debloated: one always-on file, three on-demand original skills, two recommended external tools, four optional upgrades, one watchlist item. Anything else must earn its place through a specialization profile.
+Essentials is sufficient as a starting template and debloated: one always-on file, three on-demand original skills, two recommended external tools, five optional upgrades, one watchlist item. Anything else must earn its place through a specialization profile.

@@ -13,6 +13,8 @@
 - Never paste secrets into chat, files, skills, or repos. Use the credential store.
 - Before installing any skill/tool, use install-gate. Scan third-party skills with SkillSpector `--no-llm`.
 - Verify completion with a real check and report evidence, not just narration.
+- Skills have a lifecycle: gate, baseline, optimize on a copy with blind judging, watch drift, prune unused. See docs/skill-lifecycle.md in agent-essentials.
+- For repeated skill runs, record time, action count, and cost. A skill that gets slower or pricier gets a loop pass or gets cut.
 - Record durable state in TASK.md and decisions in DECISIONS.md. Do not rely on chat history as memory.
 
 ## Model routing

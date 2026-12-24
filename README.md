@@ -1,6 +1,6 @@
 # Agent Essentials
 
-Lean universal setup template for every new agent. Checked 2026-12-18. Version 0.2.0.
+Lean universal setup template for every new agent. Checked 2026-12-18; skill lifecycle added 2026-12-23. Version 0.2.0.
 
 This repo is the **core only**: routing, context control, install safety, permissions, model routing, memory, and verification. Domain tools live in the private companion repo `agent-specializations`. Nothing here auto-installs third-party code.
 
@@ -27,7 +27,7 @@ python3 scripts/catalog.py plan --include-optional
 | Mechanism | Native progressive disclosure | Skill descriptions route; bodies load on trigger |
 | Original skills | skill-router, context-budget, install-gate | On demand |
 | Recommended external | Vercel find-skills + Skills CLI, NVIDIA SkillSpector `--no-llm` | On demand / outside context |
-| Optional | Anthropic skill-creator, RTK, Context Mode, Basic Memory | Only when the job needs them |
+| Optional | Anthropic skill-creator, Skill Loop, RTK, Context Mode, Basic Memory | Only when the job needs them |
 | Watchlist | yya007 SkillFinder | Not installed; not Vercel |
 
 Moved out of the old core: Superpowers, Anthropic document skills, Context7, and Playwright MCP. They are useful, but they are engineering/QA/documents tools, not universal essentials. See `docs/audit.md`.
@@ -45,6 +45,7 @@ Moved out of the old core: Superpowers, Anthropic document skills, Context7, and
 
 - [Setup](docs/setup.md)
 - [Audit: sufficiency, bloat, safety](docs/audit.md)
+- [Skill lifecycle: gate, baseline, loop, prune](docs/skill-lifecycle.md)
 - [Prebuilt stacks decision](docs/prebuilt-stacks.md)
 - [Safety](docs/safety.md)
 - [Evidence](docs/evidence.md)

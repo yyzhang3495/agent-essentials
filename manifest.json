@@ -3,7 +3,7 @@
   "repo": {
     "name": "agent-essentials",
     "version": "0.2.0",
-    "updated": "2026-12-18",
+    "updated": "2026-12-23",
     "description": "Lean universal agent setup template: routing, context, safety, permissions, verification. Specialize from agent-specializations."
   },
   "tooling_version": "0.2.0",
@@ -179,6 +179,30 @@
       "tier": "optional",
       "activation": "on-demand",
       "context_burden": "medium when triggered: large authoring/eval workflow; description only otherwise",
+      "profiles": [],
+      "profile_tiers": {}
+    },
+    {
+      "id": "skill-loop",
+      "name": "Skill Loop (Nate Herk)",
+      "category": "evals",
+      "type": "SKILL.md skill (gated download)",
+      "purpose": "Optimize an existing skill by tracing a run for wasted actions, editing a copy, and blind-judging old vs new output on quality, time, and cost before promoting the copy.",
+      "upstream_url": "https://www.instagram.com/reel/DhToLM0BGVD/",
+      "install": {
+        "method": "Manual gated download",
+        "command": "",
+        "notes": "Creator distributes the skill free inside his Skool community (Classroom, AI Skills), not as a public repo. Download only with Alex approval, scan with SkillSpector --no-llm before installing, and do not vendor or redistribute the skill text here."
+      },
+      "license": "Not stated; gated free download. Treat as all-rights-reserved until the download states otherwise.",
+      "activity": "Checked 2026-12-23: creator reports six skills improved from 92 to 49 minutes and $19.18 to $8.95 total, reel editing skill 33 to 16 minutes. Creator-reported figures on subjective content skills, not independently verified.",
+      "why_chosen": "Adds the missing optimization loop on top of skill-creator authoring evals and Promptfoo CI evals: action-level waste tracing plus blind A/B judging tied to time and cost.",
+      "alternatives_rejected": "Anthropic skill-creator covers authoring-time evals and benchmarks but not post-hoc waste tracing of a live skill. Promptfoo is for repeatable prompt/agent evals in CI, not editing a skill copy in a loop.",
+      "risk": "Loop runs cost tokens and time. Blind judges can still reward worse output on subjective tasks, so a human checks outputs before the copy replaces the live skill. Gated source means provenance and license must be rechecked at download.",
+      "audit_status": "Not downloaded or scanned yet. SkillSpector --no-llm scan required before any install.",
+      "tier": "optional",
+      "activation": "on-demand",
+      "context_burden": "low until a loop runs; loop runs cost tokens/time",
       "profiles": [],
       "profile_tiers": {}
     },

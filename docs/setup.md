@@ -20,6 +20,7 @@ Review `python3 scripts/catalog.py plan` first.
 
 ## 4. Optional, only with a reason
 - Anthropic skill-creator: when authoring or tuning skills. This is the Anthropic anti-bloat skill; on-demand, not always-on.
+- Skill Loop: when a live skill is slow or expensive. Trace a run, edit a copy, blind-judge old vs new on quality, time, and cost. Gated download; scan before installing. See docs/skill-lifecycle.md.
 - RTK: shell-heavy agents. Measure with its gain report; claims cover matched shell output only.
 - Context Mode: long sessions with huge tool output. Trial instead of RTK first; do not stack token layers by default.
 - Basic Memory: only if Markdown task/decision files stop being enough.

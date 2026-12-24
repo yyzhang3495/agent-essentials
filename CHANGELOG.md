@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased - 2026-12-23
+- Recheck found the missing skill lifecycle: added Skill Loop as an optional entry, docs/skill-lifecycle.md (gate, baseline, blind-judge loop on a copy, drift re-scan, prune), and time/action/cost measurement lines in the AGENTS template.
+
 ## 0.2.0 - 2026-12-18
 - Split from agent-skill-stack 0.1.0.
 - Essentials reduced to audited universal core; domain tools moved to agent-specializations.
